@@ -1,0 +1,59 @@
+/* Travel Journal v5 · 双端外壳与共享弹窗 */
+[hidden]{display:none!important}
+#desktopApp{display:none}
+#mobileApp{display:block}
+@media (min-width:900px){
+  #desktopApp{display:block}
+  #mobileApp{display:none}
+}
+@media (max-width:899px){
+  #desktopApp{display:none}
+  #mobileApp{display:block}
+}
+html.tjDialog-open,body.tjDialog-open{overflow:hidden!important}
+
+.tjDialog{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
+.tjDialog-backdrop{position:absolute;inset:0;background:rgba(17,27,32,.48);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.tjDialog-card{position:relative;z-index:1;width:min(580px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:24px 24px 18px;box-shadow:0 28px 80px rgba(10,20,25,.28);color:#344750;font-family:"Inter","Noto Sans SC",-apple-system,"Segoe UI","PingFang SC",sans-serif;font-size:14px;line-height:1.7}
+.tjDialog.wide .tjDialog-card{width:min(700px,100%)}
+.tjDialog-card h2{margin:0 38px 14px 0;font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:22px;line-height:1.35;color:#2c3d45}
+.tjDialog-x{position:absolute;right:14px;top:12px;width:34px;height:34px;border:1px solid #e3e7e3;border-radius:50%;background:#faf9f5;color:#5c6f74;font-size:22px;line-height:1;cursor:pointer}
+.tjDialog-body{display:grid;gap:12px}
+.tjDialog-body p{margin:0}
+.tjDialog-lead{margin:0;color:#344750;font-size:14px;line-height:1.8}
+.tjDialog-note{margin:0;color:#7c8c90;font-size:12px;line-height:1.75}
+.tjDialog-error{margin:0;padding:10px 12px;border:1px solid #e8cfc7;border-radius:10px;background:#fbf1ed;color:#93513f;font-size:12px}
+.tjDialog-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:18px}
+.tjDialog-btn{min-height:40px;padding:0 18px;border:1px solid #dfe5e1;border-radius:10px;background:#fff;color:#344750;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.tjDialog-btn:hover{border-color:#b8c8cc;background:#fafbf9}
+.tjDialog-btn.primary{border-color:#d6b45c;background:#d9b24c;color:#241d0c;font-weight:600}
+.tjDialog-btn.primary:hover{background:#cfa741}
+.tjDialog-btn.danger{border-color:#e6cfc7;background:#faf0ec;color:#94503f}
+.tjDialog-btn:disabled{opacity:.55;cursor:default}
+.tjFileInfo{display:grid;gap:4px;padding:12px 14px;border:1px solid #e4e8e3;border-radius:12px;background:#faf9f5}
+.tjFileInfo b{font-weight:600;overflow-wrap:anywhere}
+.tjFileInfo span{font-size:12px;color:#7c8c90}
+.tjCheckList{display:grid;gap:2px;max-height:220px;overflow:auto;border:1px solid #e4e8e3;border-radius:12px;padding:6px 10px;background:#fff}
+.tjCheckRow{display:flex;align-items:center;gap:9px;padding:8px 4px;border-bottom:1px dashed #edf0eb;font-size:13px;color:#3d4f54;cursor:pointer}
+.tjCheckRow:last-child{border-bottom:0}
+.tjCheckRow input{margin:0;accent-color:#d9b24c;flex:none}
+.tjCheckTitle{flex:1;min-width:0;font-weight:500}
+.tjCheckMeta{font-size:11px;color:#8a999b;white-space:nowrap}
+.tjCheckAll{font-weight:600;color:#344750}
+.tjFieldRow{display:grid;gap:6px;font-size:12px;color:#5c6f74}
+.tjFieldRow input{width:100%;height:42px;padding:0 12px;border:1px solid #e0e5e1;border-radius:10px;font:inherit;font-size:14px;color:#344750;background:#fff}
+.tjModeRow{display:grid;gap:0;border:1px solid #e4e8e3;border-radius:12px;padding:4px 10px}
+.tjModeRow .tjCheckRow{border-bottom:0;padding:6px 2px}
+.tjPreviewStats{display:grid;gap:7px;padding:12px 14px;border-radius:12px;background:#f6f5ef;border:1px solid #e4e8e3}
+.tjPreviewStats .tjDialog-lead{font-size:13px}
+.photoOpt{display:flex;align-items:flex-start;gap:9px;padding:10px 0;font-size:12.5px;color:#4f6368;line-height:1.65;cursor:pointer}
+.photoOpt input{margin:4px 0 0;flex:none;accent-color:#d9b24c}
+.photoOpt b{display:block;color:#344750;font-weight:600;font-size:13px}
+.photoOpt small{display:block;color:#839295;font-size:11px}
+@media (max-width:600px){
+  .tjDialog{padding:10px}
+  .tjDialog-card{padding:18px 16px 14px;border-radius:16px;max-height:92vh}
+  .tjDialog-card h2{font-size:19px}
+  .tjDialog-actions{gap:7px}
+  .tjDialog-btn{flex:1;min-width:100px;padding:0 12px}
+}
